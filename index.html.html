@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Magical Christmas Postcard & City Match ✨</title>
+    
+    <!-- Google Fonts: Playfair Display, Cinzel & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        midnight: '#08121E',
+                        pine: '#103730',
+                        burgundy: '#7A1C24',
+                        gold: '#D4AF37',
+                        champagne: '#F4E7BA',
+                        ivory: '#FCF9F2',
+                        turquoise: '#2DD4BF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top center, #132A42 0%, #060D17 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Luxury Ivory Paper Texture */
+        .paper-texture {
+            background-color: #FCF9F2;
+            background-image: 
+                radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 0),
+                linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(244, 235, 217, 0.7));
+            background-size: 22px 22px, 100% 100%;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(212, 175, 55, 0.35);
+        }
+
+        .gold-frame {
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            position: relative;
+        }
+        .gold-frame::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px dashed rgba(212, 175, 55, 0.35);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        /* Stage Enter Transition */
+        .stage-enter {
+            animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Boarding Pass Perforation Cutouts */
+        .ticket-perforation {
+            position: relative;
+        }
+        .ticket-perforation::before,
+        .ticket-perforation::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background-color: #FCF9F2;
+            border-radius: 50%;
+            bottom: -13px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+        .ticket-perforation::before {
+            left: -14px;
+        }
+        .ticket-perforation::after {
+            right: -14px;
+        }
+
+        /* Realistic CSS Barcode */
+        .barcode {
+            height: 36px;
+            background: repeating-linear-gradient(
+                90deg,
+                #F4E7BA 0px, #F4E7BA 2px,
+                transparent 2px, transparent 5px,
+                #F4E7BA 5px, #F4E7BA 6px,
+                transparent 6px, transparent 9px,
+                #F4E7BA 9px, #F4E7BA 13px,
+                transparent 13px, transparent 16px
+            );
+            opacity: 0.85;
+        }
+
+        /* Lined Stationery Paper for Typing Box */
+        .lined-stationery {
+            background-color: #FFFDF9;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 31px,
+                rgba(212, 175, 55, 0.28) 32px
+            );
+            line-height: 32px;
+            background-attachment: local;
+        }
+
+        /* Wax Seal Pulse */
+        @keyframes sealGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(122, 28, 36, 0.65); }
+            50% { transform: scale(1.05); box-shadow: 0 0 22px 6px rgba(122, 28, 36, 0.3); }
+        }
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #A32630, #590A12);
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.35), inset 0 -4px 8px rgba(0,0,0,0.55), 0 10px 20px rgba(0,0,0,0.3);
+            animation: sealGlow 2.8s infinite;
+        }
+
+        /* Snow Canvas */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6 text-slate-800 relative">
+
+    <!-- Falling Snow & Celebration Canvas -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Main Container (expands cleanly on larger stages) -->
+    <main id="main-wrapper" class="relative z-10 w-full max-w-xl mx-auto transition-all duration-500">
+        
+        <!-- Top Step Indicator -->
+        <div class="flex items-center justify-center gap-2.5 mb-4 px-4">
+            <div id="dot-1" class="h-2 w-9 rounded-full bg-gold transition-all duration-500"></div>
+            <div id="dot-2" class="h-2 w-2.5 rounded-full bg-white/30 transition-all duration-500"></div>
+            <div id="dot-3" class="h-2 w-2.5 rounded-full bg-white/30 transition-all duration-500"></div>
+            <div id="dot-4" class="h-2 w-2.5 rounded-full bg-white/30 transition-all duration-500"></div>
+        </div>
+
+        <!-- Luxury Postcard Container -->
+        <div id="postcard-container" class="paper-texture gold-frame rounded-3xl p-5 sm:p-8 transition-all duration-500 overflow-hidden">
+            
+            <!-- ========================================================== -->
+            <!-- STAGE 1: 5-QUESTION WINTER CITY PERSONALITY QUIZ           -->
+            <!-- ========================================================== -->
+            <section id="stage-1" class="stage-enter">
+                <div class="text-center mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pine/10 text-pine text-xs font-bold tracking-wide uppercase mb-2">
+                        <span>🧭</span> Chapter I • Your Winter Soulmate City
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-serif font-bold text-midnight tracking-tight">
+                        Where Does Your Heart Belong This Winter?
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+                        Answer 5 quick questions about your vibe to uncover your destined holiday city...
+                    </p>
+                </div>
+
+                <!-- Quiz Card -->
+                <div id="quiz-box" class="bg-white/85 rounded-2xl p-4 sm:p-6 border border-gold/30 shadow-sm">
+                    <div class="flex justify-between items-center text-xs mb-3">
+                        <span id="question-counter" class="font-bold text-burgundy uppercase tracking-wider">Question 1 of 5</span>
+                        <div class="w-28 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-gold transition-all duration-300" style="width: 20%;"></div>
+                        </div>
+                    </div>
+                    
+                    <h2 id="question-text" class="text-base sm:text-lg font-bold text-midnight leading-snug mb-5">
+                        <!-- Loaded dynamically -->
+                    </h2>
+
+                    <div id="options-container" class="space-y-2.5">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Quiz City Match Result -->
+                <div id="quiz-result" class="hidden text-center py-2 space-y-4">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-gold/30 to-pine/15 border border-gold/40 text-3xl shadow-inner" id="matched-city-emoji">
+                        ✨
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy block">Your Winter City Match Is</span>
+                        <h2 id="matched-city-name" class="text-3xl sm:text-4xl font-display font-bold text-midnight mt-1">
+                            Prague
+                        </h2>
+                        <span id="matched-city-tagline" class="text-xs font-semibold text-pine bg-pine/10 px-3 py-0.5 rounded-full inline-block mt-1.5">
+                            The Fairytale Spire Sanctuary
+                        </span>
+                    </div>
+                    
+                    <p id="matched-city-desc" class="text-sm text-slate-600 leading-relaxed bg-white/75 p-4 rounded-2xl border border-gold/25">
+                        <!-- Poetic description -->
+                    </p>
+
+                    <button onclick="goToStage(2)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-burgundy to-red-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-burgundy/30 hover:opacity-95 active:scale-98 transition-all flex items-center justify-center gap-2">
+                        <span>Continue to Your Invitation</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- STAGE 2: PLAYFUL DATE INVITATION (RUNAWAY "NO" BUTTON)     -->
+            <!-- ========================================================== -->
+            <section id="stage-2" class="hidden">
+                <div class="text-center space-y-3 mb-6">
+                    <div class="inline-block text-4xl sm:text-5xl animate-bounce">❄️🥂</div>
+                    <span class="block text-xs font-bold uppercase tracking-widest text-burgundy">Chapter II • The Question</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-midnight leading-snug">
+                        Will you go on a Christmas date with me next year in <span id="invite-city-highlight" class="text-burgundy underline decoration-gold/60">Prague</span>?
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+                        (Or wherever in the world we happen to be—as long as I get to spend it with you ✨)
+                    </p>
+                </div>
+
+                <!-- Interactive Playground for Yes / Runaway No -->
+                <div id="playground-area" class="relative w-full h-60 sm:h-64 rounded-2xl bg-gradient-to-b from-midnight/5 via-pine/5 to-gold/10 border border-gold/30 flex flex-col items-center justify-center p-4 overflow-hidden">
+                    
+                    <!-- Glowing Yes Button -->
+                    <button id="yes-btn" onclick="acceptProposal()" class="z-20 px-8 py-4 rounded-2xl bg-gradient-to-r from-pine to-emerald-800 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-pine/35 hover:brightness-110 transition-all duration-300 flex items-center gap-2.5">
+                        <span>Yes, I'd love to!</span>
+                        <span>❤️</span>
+                    </button>
+
+                    <!-- Runaway No Button -->
+                    <button id="no-btn" class="z-30 mt-5 px-5 py-2 rounded-xl bg-white/90 text-slate-600 font-semibold text-xs sm:text-sm border border-slate-300 shadow-sm transition-all duration-150 cursor-pointer">
+                        No, thanks
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- STAGE 3: LARGE COMPREHENSIVE VIP BOARDING PASS & SIGNATURE -->
+            <!-- ========================================================== -->
+            <section id="stage-3" class="hidden">
+                <div class="text-center mb-5">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold/25 text-amber-950 text-xs font-bold uppercase tracking-wider mb-1">
+                        🎟️ Chapter III • Official Golden Boarding Pass
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-midnight">
+                        Your VIP Christmas Date Invitation
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Customize your name if you'd like, and sign at the bottom to lock in our date
+                    </p>
+                </div>
+
+                <!-- Large Luxury Boarding Pass Card -->
+                <div class="rounded-3xl overflow-hidden shadow-2xl border-2 border-gold/60 bg-gradient-to-br from-midnight via-[#0E1E32] to-pine text-ivory">
+                    
+                    <!-- Top Header Strip -->
+                    <div class="px-5 sm:px-7 py-4 bg-black/25 border-b border-gold/30 flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl">✈️</span>
+                            <div>
+                                <span class="block font-display text-sm sm:text-base tracking-widest text-gold font-bold">WINTER EXPRESS AIRLINES</span>
+                                <span class="block text-[10px] uppercase tracking-widest text-champagne/70">First Class Romantic Charter</span>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-turquoise/15 border border-turquoise/40 text-turquoise text-xs font-bold tracking-wider">
+                            ● STATUS: CONFIRMED
+                        </span>
+                    </div>
+
+                    <!-- Main Ticket Details Grid -->
+                    <div class="p-5 sm:p-7 ticket-perforation border-b-2 border-dashed border-gold/40 space-y-5">
+                        
+                        <!-- Route Banner -->
+                        <div class="flex items-center justify-between bg-white/5 rounded-2xl p-4 border border-white/10">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-champagne/60">Origin</span>
+                                <span class="font-display text-lg sm:text-2xl font-bold text-white">HERE & NOW</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center px-3">
+                                <span class="text-gold text-xs tracking-widest mb-1">❄ ── ✈️ ── ❄</span>
+                                <span class="text-[10px] text-champagne/70 uppercase">Non-Stop Magic</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-[10px] uppercase tracking-widest text-champagne/60">Destination</span>
+                                <span id="ticket-destination" class="font-display text-lg sm:text-2xl font-bold text-gold uppercase">PRAGUE</span>
+                            </div>
+                        </div>
+
+                        <!-- 4 Comprehensive Detail Boxes -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Editable Passenger Name -->
+                            <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10 focus-within:border-gold transition-colors">
+                                <label for="passenger-name-input" class="block text-[10px] uppercase tracking-widest text-champagne/70 mb-1">
+                                    Passenger Name (Tap to edit)
+                                </label>
+                                <input id="passenger-name-input" type="text" value="VIP Guest ❤️" class="w-full bg-transparent text-white font-bold text-base focus:outline-none border-b border-white/20 focus:border-gold pb-0.5" />
+                            </div>
+
+                            <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10">
+                                <span class="block text-[10px] uppercase tracking-widest text-champagne/70 mb-1">Date & Boarding</span>
+                                <span class="font-bold text-base text-white block">Next Christmas • Dec 25</span>
+                            </div>
+
+                            <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10">
+                                <span class="block text-[10px] uppercase tracking-widest text-champagne/70 mb-1">Pass / Flight No.</span>
+                                <span class="font-mono font-bold text-base text-gold block">XMAS-2027-VIP</span>
+                            </div>
+
+                            <div class="bg-white/5 p-3.5 rounded-2xl border border-white/10">
+                                <span class="block text-[10px] uppercase tracking-widest text-champagne/70 mb-1">Assigned Seat</span>
+                                <span class="font-bold text-base text-white block">1A — Right Next to Me</span>
+                            </div>
+                        </div>
+
+                        <!-- Included VIP Perks Tags -->
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-widest text-champagne/70 mb-2">Included First-Class Perks</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-champagne text-xs font-medium">☕ Hot Cocoa & Festive Lights</span>
+                                <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-champagne text-xs font-medium">😂 Unlimited Laughs</span>
+                                <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-champagne text-xs font-medium">📸 Polaroid Memories</span>
+                                <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-champagne text-xs font-medium">✨ Zero Excuses</span>
+                            </div>
+                        </div>
+
+                        <!-- Barcode Visual Strip -->
+                        <div class="pt-1 flex items-center justify-between gap-4">
+                            <div class="barcode flex-1 rounded"></div>
+                            <span class="font-mono text-[11px] tracking-widest text-champagne/70">NO. 2512-LOVE</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Tear-Off Signature Section -->
+                    <div class="p-5 sm:p-7 bg-ivory text-slate-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs sm:text-sm font-bold text-midnight flex items-center gap-1.5">
+                                <i data-lucide="pen-tool" class="w-4 h-4 text-burgundy"></i>
+                                <span>Sign here to lock in our date:</span>
+                            </label>
+                            <button onclick="clearSignature()" class="text-xs text-burgundy hover:underline font-semibold">
+                                Clear Signature
+                            </button>
+                        </div>
+                        
+                        <div class="relative rounded-2xl border-2 border-dashed border-gold/70 bg-white overflow-hidden shadow-inner">
+                            <canvas id="signatureCanvas" class="w-full h-32 touch-none cursor-crosshair block"></canvas>
+                            <span id="sig-placeholder" class="absolute inset-0 flex items-center justify-center text-xs sm:text-sm text-slate-300 pointer-events-none italic">
+                                Draw your signature here with finger or mouse...
+                            </span>
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="confirmSignature()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-burgundy to-red-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-burgundy/25 hover:opacity-95 active:scale-98 transition-all flex items-center justify-center gap-2">
+                                <span>Confirm & Seal Ticket</span>
+                                <span>💌</span>
+                            </button>
+                        </div>
+                        <p id="sig-error" class="hidden text-center text-xs text-burgundy font-bold mt-2">
+                            Please sign the ticket above first to make it official! 😉
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- STAGE 4: "THINGS I CAN'T SAY OUT LOUD" EMPTY TYPING BOX    -->
+            <!-- ========================================================== -->
+            <section id="stage-4" class="hidden">
+                <div class="text-center mb-5">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-burgundy/10 text-burgundy text-xs font-bold uppercase tracking-wider mb-1.5">
+                        🕯️ Chapter IV • Private Keepsake Note
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-midnight">
+                        Things I Can't Say Out Loud
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-md mx-auto leading-relaxed">
+                        Now it's your turn. Write whatever is on your heart—secrets, wishes for next year, or things that are hard to say face-to-face.
+                    </p>
+                </div>
+
+                <!-- Writing State: Empty Distraction-Free Lined Textarea -->
+                <div id="letter-writing-view" class="space-y-4">
+                    <div class="relative rounded-2xl border-2 border-gold/50 bg-white shadow-inner overflow-hidden">
+                        <div class="px-4 py-2 bg-amber-50/80 border-b border-gold/25 flex justify-between items-center text-[11px] text-slate-500">
+                            <span class="font-semibold text-midnight">Your Private Letter</span>
+                            <span id="word-char-counter">0 words • 0 chars</span>
+                        </div>
+                        <textarea 
+                            id="secret-textarea" 
+                            rows="7" 
+                            placeholder="Start typing here... everything you write stays right here for you to seal, copy, or save..."
+                            class="lined-stationery w-full p-4 sm:p-5 text-sm sm:text-base text-slate-800 focus:outline-none resize-none placeholder:text-slate-300 placeholder:italic"
+                        ></textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="sealAndSaveLetter()" class="py-3.5 px-5 rounded-2xl bg-gradient-to-r from-burgundy to-red-800 text-white font-bold text-sm shadow-lg shadow-burgundy/25 hover:opacity-95 active:scale-98 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Seal & Save Letter</span>
+                        </button>
+
+                        <button onclick="downloadTicketAndLetter(false)" class="py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pine to-emerald-800 text-white font-bold text-sm shadow-lg shadow-pine/25 hover:brightness-110 active:scale-98 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Download Signed Ticket (PNG)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sealed Envelope View (Appears after clicking "Seal & Save Letter") -->
+                <div id="letter-sealed-view" class="hidden text-center py-4 space-y-5">
+                    <div class="relative max-w-md mx-auto bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-gold/60 rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <!-- Envelope Flap Accent -->
+                        <div class="absolute top-0 left-0 right-0 h-14 border-b border-gold/30 rounded-b-3xl bg-amber-100/60"></div>
+                        
+                        <div class="relative z-10 mt-3 space-y-3">
+                            <div class="wax-seal w-16 h-16 rounded-full mx-auto flex items-center justify-center text-champagne border-2 border-gold/40">
+                                <i data-lucide="heart" class="w-7 h-7 fill-current"></i>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-serif font-bold text-midnight">
+                                Sealed With Golden Wax ✨
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Your letter and signed boarding pass for <strong id="summary-city" class="text-pine">Prague</strong> are locked in! Save or copy them below to send back to me.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Keepsake Actions -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="downloadTicketAndLetter(true)" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-pine to-emerald-800 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                            <span>Download Keepsake Card (PNG)</span>
+                        </button>
+
+                        <button onclick="copyLetterToClipboard()" class="py-3.5 px-4 rounded-2xl bg-midnight text-champagne border border-gold/40 font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 hover:bg-slate-900 transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Copy Letter & Ticket Text</span>
+                        </button>
+                    </div>
+
+                    <div class="flex justify-center gap-4 pt-1">
+                        <button onclick="reopenLetterEditor()" class="text-xs font-semibold text-burgundy hover:underline">
+                            Edit My Letter
+                        </button>
+                        <span class="text-slate-300">•</span>
+                        <button onclick="location.reload()" class="text-xs font-semibold text-slate-500 hover:underline">
+                            Start Over
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Subtle Footer -->
+        <p class="text-center text-[11px] text-white/45 mt-4 tracking-wide">
+            Crafted with love for a magical Christmas ✨
+        </p>
+    </main>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="custom-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-midnight text-champagne border border-gold/60 px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 whitespace-nowrap">
+        <span id="toast-icon">✨</span>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        /* ============================================================================
+           1. CITY PROFILES (ALL 12 DESTINATIONS)
+           ============================================================================ */
+        const CITIES = {
+            Prague: {
+                name: "Prague",
+                emoji: "🏰",
+                tagline: "The Fairytale Spire Sanctuary",
+                desc: "Cobblestone alleys dusted in snow, glowing Gothic spires, and warm trdelník in Old Town Square. Prague matches a romantic, nostalgic soul who loves storybook winter magic."
+            },
+            NewYork: {
+                name: "New York",
+                emoji: "🗽",
+                tagline: "The Electric Holiday Wonderland",
+                desc: "Ice skating under the Rockefeller tree, dazzling Fifth Avenue lights, and late-night cocoa runs. New York fits your vibrant energy and love for iconic, cinematic moments."
+            },
+            Amsterdam: {
+                name: "Amsterdam",
+                emoji: "🚲",
+                tagline: "The Cozy Canal-Side Glow",
+                desc: "Thousands of golden fairy lights reflecting over quiet canals, cozy brown cafés, and charming winter bridges. Amsterdam suits an artistic, intimate, and effortlessly warm heart."
+            },
+            Cairo: {
+                name: "Cairo",
+                emoji: "🌅",
+                tagline: "The Golden Desert Starlight",
+                desc: "Crisp desert evenings under ancient stars, warm spiced tea, and timeless wonder along the Nile. Cairo matches a bold, soulful adventurer who craves warmth and unforgettable stories."
+            },
+            Chefchaouen: {
+                name: "Chefchaouen",
+                emoji: "💙",
+                tagline: "The Serene Blue Pearl",
+                desc: "Dreamy blue-washed mountain alleys nestled in the Rif peaks, quiet artisan corners, and mint tea overlooking misty hills. Chefchaouen mirrors a peaceful, poetic, and rare spirit."
+            },
+            Moscow: {
+                name: "Moscow",
+                emoji: "❄️",
+                tagline: "The Grand Imperial Winter",
+                desc: "Snowflakes swirling over Red Square's fairytale domes, grand ballet nights, and sparkling winter boulevards. Moscow fits a dramatic, deeply romantic soul who loves classic winter splendor."
+            },
+            Tokyo: {
+                name: "Tokyo",
+                emoji: "🏮",
+                tagline: "The Neon & Lantern Dreamscape",
+                desc: "Dazzling blue winter illuminations in Shibuya paired with serene temple gardens and steaming ramen bowls. Tokyo matches a curious, modern mind enchanted by contrast and beauty."
+            },
+            Paris: {
+                name: "Paris",
+                emoji: "🗼",
+                tagline: "The Timeless City of Love",
+                desc: "Midnight strolls along the Seine, glittering Eiffel Tower sparkles every hour, and buttery pastries in Montmartre. Paris belongs to a hopeless romantic who treasures pure elegance."
+            },
+            Edinburgh: {
+                name: "Edinburgh",
+                emoji: "🧣",
+                tagline: "The Candlelit Highland Haven",
+                desc: "Misty historic closes, a castle perched above festive markets, and fireside storytelling with warm mulled cider. Edinburgh fits a deep, literary soul who loves cozy mystery."
+            },
+            Cologne: {
+                name: "Cologne",
+                emoji: "🎄",
+                tagline: "The Cathedral Market Classic",
+                desc: "Wooden chalets beneath a soaring Gothic cathedral, spiced glühwein mugs, and joyful festive music in the crisp Rhine air. Cologne suits someone who adores authentic Christmas traditions."
+            },
+            London: {
+                name: "London",
+                emoji: "🎡",
+                tagline: "The Royal Festive Charm",
+                desc: "Regent Street angels glowing overhead, red double-deckers in the mist, and cozy West End evenings. London matches a witty, sophisticated spirit with a love for classic holiday charm."
+            },
+            Sydney: {
+                name: "Sydney",
+                emoji: "🌊",
+                tagline: "The Sun-Kissed Coastal Christmas",
+                desc: "Golden harbor sunsets, twilight picnics by the Opera House, and warm ocean breezes under starry summer skies. Sydney fits a free-spirited, radiant soul who loves breaking tradition."
+            }
+        };
+
+        /* ============================================================================
+           2. 5-QUESTION PERSONALITY & INTEREST QUIZ (WEIGHTED ACROSS ALL 12 CITIES)
+           ============================================================================ */
+        const QUIZ_QUESTIONS = [
+            {
+                question: "1. What is your ideal winter evening atmosphere?",
+                options: [
+                    {
+                        text: "Cobblestone streets, candlelight, and fairytale architecture",
+                        weights: { Prague: 3, Edinburgh: 3, Cologne: 2, Paris: 1 }
+                    },
+                    {
+                        text: "Dazzling city lights, buzzing energy, and skyline views",
+                        weights: { NewYork: 3, Tokyo: 3, London: 2 }
+                    },
+                    {
+                        text: "Quiet canals, cozy cafés, and soft fairy-light reflections",
+                        weights: { Amsterdam: 3, Paris: 2, Moscow: 1 }
+                    },
+                    {
+                        text: "Starry skies, warm breezes, and escaping the freezing cold",
+                        weights: { Sydney: 3, Cairo: 3, Chefchaouen: 2 }
+                    }
+                ]
+            },
+            {
+                question: "2. Pick our dream Christmas date activity:",
+                options: [
+                    {
+                        text: "Wandering through festive wooden markets with warm mugs in hand",
+                        weights: { Cologne: 3, Prague: 2, London: 2, Edinburgh: 1 }
+                    },
+                    {
+                        text: "Ice skating under giant lights followed by a midnight city walk",
+                        weights: { NewYork: 3, Moscow: 3, Paris: 2 }
+                    },
+                    {
+                        text: "Exploring hidden alleys, art corners, and scenic viewpoints",
+                        weights: { Chefchaouen: 3, Amsterdam: 3, Tokyo: 2 }
+                    },
+                    {
+                        text: "A sunset waterfront picnic or stargazing somewhere unforgettable",
+                        weights: { Sydney: 3, Cairo: 3, Paris: 1 }
+                    }
+                ]
+            },
+            {
+                question: "3. Which aesthetic & color palette speaks to your soul?",
+                options: [
+                    {
+                        text: "Deep emerald, antique gold, and classic royal burgundy",
+                        weights: { London: 3, Moscow: 3, Edinburgh: 2, Cologne: 1 }
+                    },
+                    {
+                        text: "Dreamy indigo, serene blues, and peaceful mountain calm",
+                        weights: { Chefchaouen: 3, Amsterdam: 2, Tokyo: 2 }
+                    },
+                    {
+                        text: "Warm amber, desert gold, and sun-drenched horizons",
+                        weights: { Cairo: 3, Sydney: 3, Paris: 1 }
+                    },
+                    {
+                        text: "Soft snow white, champagne sparkle, and timeless romance",
+                        weights: { Paris: 3, Prague: 3, NewYork: 2 }
+                    }
+                ]
+            },
+            {
+                question: "4. Choose your ultimate seasonal treat & drink:",
+                options: [
+                    {
+                        text: "Rich hot chocolate, freshly baked pastries, and sweet cinnamon",
+                        weights: { Paris: 3, Prague: 2, Amsterdam: 2, Cologne: 2 }
+                    },
+                    {
+                        text: "Spiced mulled cider or warm tea beside a crackling fire",
+                        weights: { Edinburgh: 3, London: 3, Moscow: 2 }
+                    },
+                    {
+                        text: "Aromatic mint tea or spiced chai under twilight skies",
+                        weights: { Chefchaouen: 3, Cairo: 3 }
+                    },
+                    {
+                        text: "Artisanal street food, matcha lattes, or chilled twilight drinks",
+                        weights: { Tokyo: 3, NewYork: 2, Sydney: 3 }
+                    }
+                ]
+            },
+            {
+                question: "5. What pace & energy do you want for our trip together?",
+                options: [
+                    {
+                        text: "Slow, intimate, and deeply poetic—no rush at all",
+                        weights: { Amsterdam: 3, Chefchaouen: 3, Paris: 2, Prague: 2 }
+                    },
+                    {
+                        text: "Spontaneous, exciting, and packed with iconic adventures",
+                        weights: { NewYork: 3, Tokyo: 3, London: 2 }
+                    },
+                    {
+                        text: "Grand, nostalgic, and full of old-world winter magic",
+                        weights: { Moscow: 3, Cologne: 3, Edinburgh: 2 }
+                    },
+                    {
+                        text: "Sun-soaked, carefree, and wonderfully unconventional",
+                        weights: { Sydney: 3, Cairo: 3 }
+                    }
+                ]
+            }
+        ];
+
+        /* ============================================================================
+           3. APPLICATION STATE & CORE LOGIC
+           ============================================================================ */
+        lucide.createIcons();
+
+        let currentQuestionIndex = 0;
+        let cityScores = {};
+        let matchedCityKey = "Prague";
+
+        // Initialize all 12 city scores to 0
+        Object.keys(CITIES).forEach(key => cityScores[key] = 0);
+
+        // Toast Helper
+        function showToast(msg, icon = "✨") {
+            const toast = document.getElementById("custom-toast");
+            document.getElementById("toast-msg").textContent = msg;
+            document.getElementById("toast-icon").textContent = icon;
+            toast.classList.remove("hidden");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3200);
+        }
+
+        // Navigate Between 4 Stages
+        function goToStage(stageNum) {
+            const wrapper = document.getElementById("main-wrapper");
+            // Expand container width on Stage 3 for the comprehensive VIP boarding pass
+            if (stageNum === 3) {
+                wrapper.classList.remove("max-w-xl");
+                wrapper.classList.add("max-w-2xl");
+            } else {
+                wrapper.classList.remove("max-w-2xl");
+                wrapper.classList.add("max-w-xl");
+            }
+
+            for (let i = 1; i <= 4; i++) {
+                const section = document.getElementById(`stage-${i}`);
+                const dot = document.getElementById(`dot-${i}`);
+                if (i === stageNum) {
+                    section.classList.remove("hidden");
+                    section.classList.add("stage-enter");
+                    dot.classList.remove("w-2.5", "bg-white/30");
+                    dot.classList.add("w-9", "bg-gold");
+                } else {
+                    section.classList.add("hidden");
+                    section.classList.remove("stage-enter");
+                    dot.classList.remove("w-9", "bg-gold");
+                    dot.classList.add("w-2.5", "bg-white/30");
+                }
+            }
+
+            if (stageNum === 3) {
+                setTimeout(initSignaturePad, 120);
+            }
+        }
+
+        /* -------------------- STAGE 1: QUIZ ENGINE -------------------- */
+        function renderQuestion() {
+            const q = QUIZ_QUESTIONS[currentQuestionIndex];
+            document.getElementById("question-counter").textContent = `Question ${currentQuestionIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+            document.getElementById("quiz-progress-bar").style.width = `${((currentQuestionIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+            document.getElementById("question-text").textContent = q.question;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            q.options.forEach((opt) => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-left p-3.5 sm:p-4 rounded-2xl border border-slate-200 bg-ivory/70 hover:bg-gold/15 hover:border-gold font-medium text-xs sm:text-sm text-midnight transition-all flex items-center justify-between gap-3 group";
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <span class="w-5 h-5 shrink-0 rounded-full border border-slate-300 group-hover:border-gold group-hover:bg-gold/20 flex items-center justify-center transition-colors"></span>
+                `;
+                btn.onclick = () => selectQuizOption(opt.weights);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(weights) {
+            // Add weighted points to corresponding cities
+            for (const [city, pts] of Object.entries(weights)) {
+                if (cityScores[city] !== undefined) {
+                    cityScores[city] += pts;
+                }
+            }
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < QUIZ_QUESTIONS.length) {
+                renderQuestion();
+            } else {
+                revealMatchedCity();
+            }
+        }
+
+        function revealMatchedCity() {
+            // Find city with highest score
+            let topCity = "Prague";
+            let maxScore = -1;
+            for (const [city, score] of Object.entries(cityScores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    topCity = city;
+                }
+            }
+
+            matchedCityKey = topCity;
+            const cityData = CITIES[matchedCityKey];
+
+            // Populate Stage 1 Result, Stage 2 Invitation, Stage 3 Ticket, and Stage 4 Summary
+            document.getElementById("matched-city-emoji").textContent = cityData.emoji;
+            document.getElementById("matched-city-name").textContent = cityData.name;
+            document.getElementById("matched-city-tagline").textContent = cityData.tagline;
+            document.getElementById("matched-city-desc").textContent = cityData.desc;
+
+            document.getElementById("invite-city-highlight").textContent = cityData.name;
+            document.getElementById("ticket-destination").textContent = cityData.name.toUpperCase();
+            document.getElementById("summary-city").textContent = cityData.name;
+
+            document.getElementById("quiz-box").classList.add("hidden");
+            const resultBox = document.getElementById("quiz-result");
+            resultBox.classList.remove("hidden");
+            resultBox.classList.add("stage-enter");
+            triggerCelebration();
+        }
+
+        // Start Quiz
+        renderQuestion();
+
+        /* -------------------- STAGE 2: RUNAWAY "NO" BUTTON -------------------- */
+        const noBtn = document.getElementById("no-btn");
+        const yesBtn = document.getElementById("yes-btn");
+        const playground = document.getElementById("playground-area");
+
+        const playfulNoLabels = [
+            "Nice try! 😉",
+            "Wrong button!",
+            "Too slow! ❄️",
+            "Destiny says yes!",
+            "Error 404: No not found",
+            "Are you sure? 🥺",
+            "Can't catch me! ✨",
+            "Click the green one! 💚"
+        ];
+        let dodgeAttempts = 0;
+
+        function moveNoButton(e) {
+            if (e) e.preventDefault();
+
+            const areaRect = playground.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const maxX = Math.max(12, areaRect.width - btnRect.width - 16);
+            const maxY = Math.max(12, areaRect.height - btnRect.height - 16);
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.position = "absolute";
+            noBtn.style.margin = "0";
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            noBtn.textContent = playfulNoLabels[dodgeAttempts % playfulNoLabels.length];
+            dodgeAttempts++;
+
+            // Gradually enlarge the "Yes" button
+            const scale = Math.min(1.42, 1 + dodgeAttempts * 0.065);
+            yesBtn.style.transform = `scale(${scale})`;
+        }
+
+        noBtn.addEventListener("mouseover", moveNoButton);
+        noBtn.addEventListener("touchstart", moveNoButton, { passive: false });
+        noBtn.addEventListener("click", moveNoButton);
+
+        function acceptProposal() {
+            triggerCelebration();
+            showToast(`Best decision ever! Next stop: ${CITIES[matchedCityKey].name} 🥂`, "❤️");
+            setTimeout(() => {
+                goToStage(3);
+            }, 850);
+        }
+
+        /* -------------------- STAGE 3: VIP SIGNATURE PAD -------------------- */
+        let sigCanvas, sigCtx, isDrawing = false, hasSigned = false;
+
+        function initSignaturePad() {
+            sigCanvas = document.getElementById("signatureCanvas");
+            if (!sigCanvas) return;
+
+            const rect = sigCanvas.getBoundingClientRect();
+            sigCanvas.width = rect.width * 2;
+            sigCanvas.height = rect.height * 2;
+
+            sigCtx = sigCanvas.getContext("2d");
+            sigCtx.scale(2, 2);
+            sigCtx.strokeStyle = "#08121E";
+            sigCtx.lineWidth = 2.6;
+            sigCtx.lineCap = "round";
+            sigCtx.lineJoin = "round";
+
+            sigCanvas.onmousedown = startSig;
+            sigCanvas.onmousemove = drawSig;
+            window.addEventListener("mouseup", stopSig);
+
+            sigCanvas.ontouchstart = (e) => {
+                e.preventDefault();
+                startSig(e.touches[0]);
+            };
+            sigCanvas.ontouchmove = (e) => {
+                e.preventDefault();
+                drawSig(e.touches[0]);
+            };
+            sigCanvas.ontouchend = stopSig;
+        }
+
+        function getSigCoords(evt) {
+            const rect = sigCanvas.getBoundingClientRect();
+            return {
+                x: evt.clientX - rect.left,
+                y: evt.clientY - rect.top
+            };
+        }
+
+        function startSig(evt) {
+            isDrawing = true;
+            hasSigned = true;
+            document.getElementById("sig-placeholder").classList.add("hidden");
+            document.getElementById("sig-error").classList.add("hidden");
+            const pos = getSigCoords(evt);
+            sigCtx.beginPath();
+            sigCtx.moveTo(pos.x, pos.y);
+        }
+
+        function drawSig(evt) {
+            if (!isDrawing) return;
+            const pos = getSigCoords(evt);
+            sigCtx.lineTo(pos.x, pos.y);
+            sigCtx.stroke();
+        }
+
+        function stopSig() {
+            isDrawing = false;
+        }
+
+        function clearSignature() {
+            if (!sigCtx || !sigCanvas) return;
+            const rect = sigCanvas.getBoundingClientRect();
+            sigCtx.clearRect(0, 0, rect.width, rect.height);
+            hasSigned = false;
+            document.getElementById("sig-placeholder").classList.remove("hidden");
+        }
+
+        function confirmSignature() {
+            if (!hasSigned) {
+                document.getElementById("sig-error").classList.remove("hidden");
+                return;
+            }
+            window.savedSignatureDataUrl = sigCanvas.toDataURL("image/png");
+            triggerCelebration();
+            showToast("VIP Boarding Pass signed & confirmed!", "🎟️");
+            setTimeout(() => {
+                goToStage(4);
+            }, 700);
+        }
+
+        /* -------------------- STAGE 4: LETTER BOX & KEEPSAKE EXPORT -------------------- */
+        const secretTextarea = document.getElementById("secret-textarea");
+        const counterEl = document.getElementById("word-char-counter");
+
+        secretTextarea.addEventListener("input", () => {
+            const val = secretTextarea.value;
+            const chars = val.length;
+            const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+            counterEl.textContent = `${words} words • ${chars} chars`;
+        });
+
+        function sealAndSaveLetter() {
+            document.getElementById("letter-writing-view").classList.add("hidden");
+            const sealedView = document.getElementById("letter-sealed-view");
+            sealedView.classList.remove("hidden");
+            sealedView.classList.add("stage-enter");
+            triggerCelebration();
+            showToast("Your letter has been sealed in golden wax!", "💌");
+        }
+
+        function reopenLetterEditor() {
+            document.getElementById("letter-sealed-view").classList.add("hidden");
+            const writingView = document.getElementById("letter-writing-view");
+            writingView.classList.remove("hidden");
+            writingView.classList.add("stage-enter");
+        }
+
+        // Copy Letter + Ticket Summary using fallback-safe execCommand
+        function copyLetterToClipboard() {
+            const passenger = document.getElementById("passenger-name-input").value.trim() || "VIP Guest";
+            const city = CITIES[matchedCityKey].name;
+            const letterBody = secretTextarea.value.trim() || "(No additional note written)";
+
+            const fullText = `🎄✨ CHRISTMAS DATE PASS & LETTER ✨🎄\n` +
+                             `Passenger: ${passenger}\n` +
+                             `Destination: ${city}\n` +
+                             `Date: Next Christmas — December 25\n` +
+                             `Status: SIGNED & CONFIRMED ❤️\n\n` +
+                             `--- Things I Can't Say Out Loud ---\n` +
+                             `${letterBody}`;
+
+            const tempArea = document.createElement("textarea");
+            tempArea.value = fullText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand("copy");
+                showToast("Copied to clipboard! Ready to paste & send", "📋");
+            } catch (e) {
+                showToast("Unable to auto-copy—please select text manually", "⚠️");
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        // Render High-Res Keepsake PNG (Ticket + Signature + Optional Letter Excerpt)
+        function downloadTicketAndLetter(includeLetter = false) {
+            try {
+                const passenger = document.getElementById("passenger-name-input").value.trim() || "VIP Guest";
+                const city = CITIES[matchedCityKey].name.toUpperCase();
+                const letterText = secretTextarea.value.trim();
+                const hasLetter = includeLetter && letterText.length > 0;
+
+                const canvas = document.createElement("canvas");
+                canvas.width = 900;
+                canvas.height = hasLetter ? 760 : 560;
+                const ctx = canvas.getContext("2d");
+
+                // Background Gradient
+                const bg = ctx.createLinearGradient(0, 0, 900, canvas.height);
+                bg.addColorStop(0, "#08121E");
+                bg.addColorStop(1, "#103730");
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, 900, canvas.height);
+
+                // Gold Outer Border
+                ctx.strokeStyle = "#D4AF37";
+                ctx.lineWidth = 4;
+                ctx.strokeRect(24, 24, 852, canvas.height - 48);
+
+                // Header Title
+                ctx.fillStyle = "#D4AF37";
+                ctx.font = "bold 26px Cinzel, serif";
+                ctx.textAlign = "center";
+                ctx.fillText("WINTER EXPRESS • VIP CHRISTMAS BOARDING PASS", 450, 78);
+
+                // Route & Details
+                ctx.fillStyle = "#FFFFFF";
+                ctx.font = "bold 34px Plus Jakarta Sans, sans-serif";
+                ctx.fillText(`HERE & NOW   ✈️   ${city}`, 450, 138);
+
+                ctx.fillStyle = "#F4E7BA";
+                ctx.font = "19px Plus Jakarta Sans, sans-serif";
+                ctx.fillText(`Passenger: ${passenger}   |   Seat: 1A (Right Next to Me)`, 450, 185);
+                ctx.fillText(`Date: Next Christmas (Dec 25)   |   Pass: XMAS-2027-VIP`, 450, 220);
+
+                // Ivory Signature Box
+                ctx.fillStyle = "#FCF9F2";
+                ctx.beginPath();
+                ctx.roundRect(140, 255, 620, 185, 18);
+                ctx.fill();
+
+                ctx.fillStyle = "#7A1C24";
+                ctx.font = "bold 15px Plus Jakarta Sans, sans-serif";
+                ctx.fillText("CONFIRMED & SIGNED BY PASSENGER:", 450, 285);
+
+                const finalizeDownload = () => {
+                    if (hasLetter) {
+                        ctx.fillStyle = "#D4AF37";
+                        ctx.font = "bold 18px Playfair Display, serif";
+                        ctx.fillText("“Things I Can't Say Out Loud”", 450, 485);
+
+                        ctx.fillStyle = "#FCF9F2";
+                        ctx.font = "16px Plus Jakarta Sans, sans-serif";
+                        // Wrap up to 4 lines of the letter
+                        const words = letterText.split(/\s+/);
+                        let lines = [];
+                        let currentLine = "";
+                        for (let w of words) {
+                            let testLine = currentLine + w + " ";
+                            if (ctx.measureText(testLine).width > 740) {
+                                lines.push(currentLine.trim());
+                                currentLine = w + " ";
+                            } else {
+                                currentLine = testLine;
+                            }
+                        }
+                        if (currentLine) lines.push(currentLine.trim());
+
+                        lines.slice(0, 5).forEach((line, idx) => {
+                            const displayLine = (idx === 4 && lines.length > 5) ? line + "..." : line;
+                            ctx.fillText(displayLine, 450, 522 + idx * 28);
+                        });
+                    }
+
+                    ctx.fillStyle = "rgba(244, 231, 186, 0.65)";
+                    ctx.font = "13px Plus Jakarta Sans, sans-serif";
+                    ctx.fillText("Officially Locked In • Merry Christmas ✨", 450, canvas.height - 42);
+
+                    const link = document.createElement("a");
+                    link.download = `Christmas-VIP-Pass-${CITIES[matchedCityKey].name}.png`;
+                    link.href = canvas.toDataURL("image/png");
+                    link.click();
+                    showToast("VIP Boarding Pass downloaded!", "📥");
+                };
+
+                if (window.savedSignatureDataUrl) {
+                    const img = new Image();
+                    img.onload = () => {
+                        ctx.drawImage(img, 200, 295, 500, 130);
+                        finalizeDownload();
+                    };
+                    img.src = window.savedSignatureDataUrl;
+                } else {
+                    finalizeDownload();
+                }
+            } catch (err) {
+                showToast("Take a screenshot to save your keepsake!", "📸");
+            }
+        }
+
+        /* -------------------- FALLING SNOW & CELEBRATION PARTICLES -------------------- */
+        const snowCanvas = document.getElementById("snowCanvas");
+        const snowCtx = snowCanvas.getContext("2d");
+        let snowflakes = [];
+        let burstParticles = [];
+
+        function resizeSnow() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeSnow);
+        resizeSnow();
+
+        for (let i = 0; i < 70; i++) {
+            snowflakes.push({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: Math.random() * 2.8 + 1,
+                speed: Math.random() * 0.9 + 0.35,
+                opacity: Math.random() * 0.6 + 0.2
+            });
+        }
+
+        function triggerCelebration() {
+            const symbols = ["❤️", "✨", "❄️", "🥂", "🎄"];
+            for (let i = 0; i < 30; i++) {
+                burstParticles.push({
+                    x: snowCanvas.width / 2 + (Math.random() - 0.5) * 140,
+                    y: snowCanvas.height / 2,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 1) * 9 - 2,
+                    symbol: symbols[Math.floor(Math.random() * symbols.length)],
+                    life: 100
+                });
+            }
+        }
+
+        function animateLoop() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+            snowflakes.forEach(s => {
+                snowCtx.beginPath();
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${s.opacity})`;
+                snowCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                snowCtx.fill();
+
+                s.y += s.speed;
+                s.x += Math.sin(s.y * 0.012) * 0.4;
+
+                if (s.y > snowCanvas.height) {
+                    s.y = -5;
+                    s.x = Math.random() * snowCanvas.width;
+                }
+            });
+
+            burstParticles.forEach((p, idx) => {
+                snowCtx.font = "20px sans-serif";
+                snowCtx.globalAlpha = Math.max(0, p.life / 100);
+                snowCtx.fillText(p.symbol, p.x, p.y);
+                snowCtx.globalAlpha = 1;
+
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.24;
+                p.life -= 1.8;
+
+                if (p.life <= 0) {
+                    burstParticles.splice(idx, 1);
+                }
+            });
+
+            requestAnimationFrame(animateLoop);
+        }
+
+        window.onload = function () {
+            animateLoop();
+        };
+    </script>
+</body>
+</html>
